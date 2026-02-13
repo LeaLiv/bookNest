@@ -13,8 +13,8 @@ import { getUsers, updateUser, deleteUser as deleteUserRecord, findPaginatedUser
 dotenv.config();
 
 const supabase = createClient(
-  process.env.SUPABASE_URL,
-  process.env.SUPABASE_SERVICE_KEY
+  process.env.SUPABASE_URL || 'http://localhost:54321',
+  process.env.SUPABASE_SERVICE_KEY || 'test'
 );
 const JWT_SECRET = process.env.SUPABASE_JWT_SECRET;
 

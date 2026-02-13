@@ -1,5 +1,5 @@
 import crypto from "crypto";
-import bcrypt from "bcryptjs";
+import bcrypt from "bcrypt";
 import supabase from "../config/supabaseClient.js";
 import { sendEmail } from "../utils/sendEmail.js";
 

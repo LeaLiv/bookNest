@@ -87,6 +87,7 @@ export async function findPaginatedUsers(page = 1, limit = 10, category = null) 
     const { data, count, error } = await supabase
       .from("users")
       .select('*', { count: "exact" })
+      .eq('is_deleted', false) // Check is_deleted
       .order("name", { ascending: true })
       .range(start, end);
 
@@ -108,10 +109,14 @@ export async function searchUsersByNameOrEmail(searchTerm, page = 1, limit = 10)
     const start = (pageNum - 1) * limitNum;
     const end = start + limitNum - 1;
 
+    // Sanitize searchTerm to prevent injection via .or()
+    const sanitizedSearchTerm = searchTerm.replace(/,/g, '');
+
     const { data, count, error } = await supabase
       .from("users")
       .select("*",{ count: "exact" })
-      .or(`name.ilike.%${searchTerm}%,email.ilike.%${searchTerm}%`)
+      .or(`name.ilike.%${sanitizedSearchTerm}%,email.ilike.%${sanitizedSearchTerm}%`)
+      .eq('is_deleted', false) // Check is_deleted
       .order("name", { ascending: true })
       .range(start, end);
 
